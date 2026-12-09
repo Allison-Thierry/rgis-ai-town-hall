@@ -232,6 +232,45 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 @media(max-width:700px){.card-slot{top:1%;width:calc(100vw - 24px);max-height:96vh}.project-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "visual" "details" "foot";row-gap:13px;max-height:96vh;padding:17px 18px 14px}.card-top{gap:10px;margin-bottom:0}.project-visual{width:100%;height:clamp(230px,35vh,300px);margin:0;transform:none}.project-name{font-size:21px;margin-bottom:9px}.project-copy{font-size:12px;line-height:1.5}.project-copy p{margin-bottom:8px}.card-foot{margin-top:24px}.timeline-screen .fixed-year{font-size:clamp(22px,5vw,36px)!important}}
 @media(max-height:650px) and (min-width:701px){.card-slot{top:.5%;max-height:98vh}.project-card{max-height:98vh;padding-top:16px;padding-bottom:13px;column-gap:24px;row-gap:11px}.project-visual{height:44vh;min-height:270px}.project-name{font-size:23px;margin-bottom:10px}.project-copy{font-size:12px;line-height:1.45}.project-copy p{margin-bottom:7px}.card-foot{margin-top:34px}.timeline-screen .fixed-year{font-size:clamp(20px,2.7vw,38px)!important}}
 </style>
+<style id="timeline-card-media-regression-fix">
+@media (min-width:701px) {
+  .timeline-screen .card-slot {
+    top: 3%;
+    width: min(1220px, calc(100vw - 56px));
+    max-height: min(69vh, calc(77vh - 8vh));
+  }
+  .timeline-screen .project-card {
+    max-height: min(69vh, calc(77vh - 8vh));
+    overflow: hidden;
+    row-gap: 10px;
+  }
+  .timeline-screen .project-visual {
+    height: clamp(135px, 21vh, 245px);
+    margin-bottom: 0;
+  }
+}
+.carousel-slide img,
+.carousel-slide video {
+  object-fit: contain !important;
+  background: rgba(232, 244, 249, .42);
+}
+.carousel-slide.pan-down.active img {
+  width: auto !important;
+  height: 190% !important;
+  min-height: 190%;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain !important;
+  object-position: top center;
+  animation: chat-rgis-pan 4.8s linear both;
+}
+@media (max-width:700px) {
+  .carousel-slide.pan-down.active img {
+    width: auto !important;
+    max-width: 100%;
+  }
+}
+</style>
 </head>
 <body>
 <main class="scene" aria-label="RGIS AI town hall presentation"><svg class="filter-defs" aria-hidden="true" focusable="false"><filter id="liquid-year"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="1" seed="5" result="liquidNoise"/><feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
