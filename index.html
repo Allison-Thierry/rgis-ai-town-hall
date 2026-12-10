@@ -330,7 +330,7 @@ let carouselTimer=null,carouselResumeTimer=null,carouselProgressTimer=null,activ
 function clearCarouselTimers(){clearTimeout(carouselTimer);clearTimeout(carouselResumeTimer);clearInterval(carouselProgressTimer);carouselTimer=carouselResumeTimer=carouselProgressTimer=null;}
 function mediaMarkup(media,index){
  if(media.type==='image'||media.type==='gif')return `<img src="${media.src}" alt="${media.alt||''}" loading="lazy">${media.caption?`<span class=\"media-caption\">${media.caption}</span>`:''}`;
- if(media.type==='video')return `<video src="${media.src}" poster="${media.poster||''}" muted playsinline preload="metadata" aria-label="${media.alt||'Project video'}"></video>`;
+ if(media.type==='video')return `<video src="${media.src}" poster="${media.poster||''}" muted playsinline preload="metadata" aria-label="${media.alt||'Project video'}"></video>${media.caption?`<span class="media-caption">${media.caption}</span>`:''}`;
  if(media.simple)return `<div class="slide-placeholder tone-${media.tone||'aqua'}"><div class="slide-copy"><strong class="slide-title">Visual placeholder</strong></div><div class="slide-symbol" aria-hidden="true">${media.icon||'✦'}</div></div>`;
  return `<div class="slide-placeholder tone-${media.tone||'aqua'}"><div class="slide-copy"><span class="slide-label">${media.label||'PROJECT PREVIEW'}</span><strong class="slide-title">${media.title||'Project visual placeholder'}</strong><span class="slide-subtitle">Sample visual · final media to come</span></div><div class="slide-symbol" aria-hidden="true">${media.icon||'✦'}</div></div>`;
 }
