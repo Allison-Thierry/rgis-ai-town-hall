@@ -308,22 +308,25 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 </style>
 <style id="vertical-project-media">
 @media (min-width:701px) {
-  .timeline-screen .card-slot.vertical-media { width:min(1120px,calc(100vw - 56px)); max-height:96vh; }
-  .project-card.vertical-media { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); max-height:96vh; }
-  .project-card.vertical-media .project-visual { width:clamp(280px,21vw,322px); height:clamp(420px,77vh,520px); min-height:420px; margin:0; align-self:stretch; justify-self:center; }
+  .timeline-screen .card-slot.vertical-media { top:7%; width:min(1120px,calc(100vw - 56px)); max-height:min(71vh,calc(77vh - 6vh)); }
+  .project-card.vertical-media { position:relative; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); min-height:min(65vh,580px); max-height:min(71vh,calc(77vh - 6vh)); overflow:visible; }
+  .project-card.vertical-media .card-top .audience { position:absolute; left:52%; top:45px; z-index:6; }
+  .project-card.vertical-media .project-details { align-self:start; padding-top:22px; z-index:2; }
+  .project-card.vertical-media .project-visual { position:absolute; left:clamp(32px,8vw,130px); top:45px; width:clamp(280px,21vw,322px); height:min(68vh,520px); min-height:400px; margin:0; z-index:4; }
   .project-card.vertical-media .carousel-stage { width:100%; height:100%; }
   .project-card.vertical-media .carousel-slide { background:linear-gradient(145deg,rgba(230,246,250,.94),rgba(213,230,242,.96)); }
-  .project-card.vertical-media .carousel-slide video { display:block; width:auto !important; height:92% !important; max-width:90% !important; max-height:92% !important; object-fit:contain !important; object-position:center; background:transparent !important; }
+  .project-card.vertical-media .carousel-slide video { display:block; width:auto !important; height:96% !important; max-width:94% !important; max-height:96% !important; object-fit:contain !important; object-position:center; background:transparent !important; }
   .project-card.vertical-media .card-foot { margin-top:22px; }
 }
 @media (max-width:700px) {
-  .project-card.vertical-media .project-visual { width:min(76vw,322px); height:min(62vh,460px); min-height:320px; margin:0 auto; }
+  .project-card.vertical-media .project-visual { width:min(76vw,322px); height:min(48vh,380px); min-height:260px; margin:0 auto; }
   .project-card.vertical-media .carousel-stage { height:100%; }
   .project-card.vertical-media .carousel-slide { background:linear-gradient(145deg,rgba(230,246,250,.94),rgba(213,230,242,.96)); }
   .project-card.vertical-media .carousel-slide video { display:block; width:auto !important; height:92% !important; max-width:90% !important; max-height:92% !important; object-fit:contain !important; object-position:center; background:transparent !important; }
 }
 @media (max-height:700px) and (min-width:701px) {
-  .project-card.vertical-media .project-visual { height:clamp(360px,68vh,480px); min-height:360px; }
+  .project-card.vertical-media { min-height:min(65vh,500px); }
+  .project-card.vertical-media .project-visual { height:min(68vh,440px); min-height:360px; }
 }
 </style>
 </head>
