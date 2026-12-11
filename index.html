@@ -357,6 +357,10 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 @keyframes reggie-glass{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.project-card.showcase:before,.project-card.showcase:after{animation:none}}
 </style>
+<style id="reggie-caption-placement">
+.project-card.showcase .media-caption{top:auto;bottom:17px;left:18px}
+@media(max-width:700px){.project-card.showcase .media-caption{bottom:10px;left:10px;top:auto}}
+</style>
 </head>
 <body>
 <main class="scene" aria-label="RGIS AI town hall presentation"><svg class="filter-defs" aria-hidden="true" focusable="false"><filter id="liquid-year"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="1" seed="5" result="liquidNoise"/><feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
