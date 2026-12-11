@@ -366,6 +366,10 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 .project-card.compact-text .card-foot{margin-top:12px}
 .tick.final-month-tick{display:none!important}
 </style>
+<style id="timeline-year-crossfade">
+.timeline-screen .fixed-year{transition:opacity .42s ease}
+@media(prefers-reduced-motion:reduce){.timeline-screen .fixed-year{transition:none}}
+</style>
 </head>
 <body>
 <main class="scene" aria-label="RGIS AI town hall presentation"><svg class="filter-defs" aria-hidden="true" focusable="false"><filter id="liquid-year"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="1" seed="5" result="liquidNoise"/><feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -470,7 +474,7 @@ function renderCard(index){
  $('announcer').textContent=`${p.year}, ${p.audience}: ${p.name}. ${lines.join(' ')}`;
 }
 function hideCard(){clearCarouselTimers();document.querySelector('.scene').classList.remove('project-card-open');if(activeCarouselVideo){activeCarouselVideo.pause();activeCarouselVideo=null;}if(lastCard!==-1){lastCard=-1;$('card-slot').classList.remove('show')}}
-function updateRibbon(){position=Math.max(0,Math.min(23,position));$('drag-surface').setAttribute('aria-valuenow',Math.round(position));$('ribbon-track').style.left=`${ribbonLeftFor(position)}px`;const divider=$('year-separator').getBoundingClientRect();$('separator-highlight').style.left=`${divider.left+divider.width/2}px`;let idx=-1,nearest=.45;points.forEach((point,i)=>{const distance=Math.abs(point-position);if(distance<nearest){nearest=distance;idx=i}});if(idx>=0)renderCard(idx);else hideCard();$('boundary-trigger').classList.toggle('visible',hasVisited2026&&!transitionApproved&&Math.abs(position-11.5)<.38);}
+function updateRibbon(){position=Math.max(0,Math.min(23,position));$('drag-surface').setAttribute('aria-valuenow',Math.round(position));$('ribbon-track').style.left=`${ribbonLeftFor(position)}px`;const yearProgress=Math.max(0,Math.min(1,(position-11.2)/1.1));const yearBlend=yearProgress*yearProgress*(3-2*yearProgress);$('year-2026').style.opacity=String(1-yearBlend);$('year-2027').style.opacity=String(yearBlend);const divider=$('year-separator').getBoundingClientRect();$('separator-highlight').style.left=`${divider.left+divider.width/2}px`;let idx=-1,nearest=.45;points.forEach((point,i)=>{const distance=Math.abs(point-position);if(distance<nearest){nearest=distance;idx=i}});if(idx>=0)renderCard(idx);else hideCard();$('boundary-trigger').classList.toggle('visible',hasVisited2026&&!transitionApproved&&Math.abs(position-11.5)<.38);}
 function beginDrag(e){if(current!=='timeline')return;dragging=true;dragStartX=e.clientX;dragStartPosition=position;$('drag-surface').setPointerCapture(e.pointerId);if(!armed){armed=true;$('timeline-screen').classList.add('armed')}e.preventDefault();}
 function tryPosition(next){next=Math.max(0,Math.min(23,next));const boundary=11.5;if(!transitionApproved&&position<=boundary&&next>boundary){position=boundary;magnetPoint=null;$('timeline-screen').classList.remove('magnetized');updateRibbon();if(hasVisited2026)openTransitionGate();dragging=false;return;}if(next<boundary)transitionApproved=false;position=next;updateRibbon();}
 function drag(e){if(!dragging)return;const delta=(e.clientX-dragStartX)/MONTH_SPACING();tryPosition(magnetizePosition(dragStartPosition-delta));}
