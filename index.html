@@ -405,7 +405,7 @@ let current='welcome',position=11.5,dragging=false,dragStartX=0,dragStartPositio
 let conclusionQuestionTimer=null;
 function show(name){if(conclusionQuestionTimer!==null){clearTimeout(conclusionQuestionTimer);conclusionQuestionTimer=null;}current=name;Object.entries(screens).forEach(([key,el])=>el.classList.toggle('active',key===name));const question=$('conclusion-question');if(question){question.classList.remove('visible');if(name==='conclusion')conclusionQuestionTimer=window.setTimeout(()=>{if(current==='conclusion')question.classList.add('visible')},5000);}}
 function startTitle(){show('title');$('already').classList.remove('in');$('show-ribbon').classList.remove('show');window.setTimeout(()=>{if(current==='title')$('already').classList.add('in')},3000);window.setTimeout(()=>{if(current==='title')$('show-ribbon').classList.add('show')},3950);}
-function beginTimeline(){show('timeline');armed=false;transitionApproved=false;hasVisited2026=false;magnetPoint=null;$('timeline-screen').classList.remove('magnetized');position=11.5;updateRibbon();}
+function beginTimeline(){show('timeline');armed=false;transitionApproved=false;hasVisited2026=false;magnetPoint=null;$('timeline-screen').classList.remove('armed','magnetized');position=11.5;updateRibbon();}
 function openTransitionGate(){const gate=$('transition-overlay');if(gate.open)return;try{if(typeof gate.showModal==='function')gate.showModal();else gate.setAttribute('open','')}catch(_){gate.setAttribute('open','')}}
 function closeTransitionGate(result){const gate=$('transition-overlay');try{if(typeof gate.close==='function'&&gate.open)gate.close(result);else gate.removeAttribute('open')}catch(_){gate.removeAttribute('open')}}
 const MONTH_SPACING=()=>Math.max(56,Math.min(132,window.innerWidth*.07));
