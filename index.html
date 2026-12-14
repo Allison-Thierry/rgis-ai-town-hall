@@ -382,6 +382,9 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 #timeline-screen.guided-transition .ribbon-track{transition:left .85s cubic-bezier(.22,.61,.36,1)!important}
 @media(max-width:700px){.timeline-screen .timeline-advance{bottom:14px}}
 </style>
+<style id="guided-separator-sync">
+#timeline-screen.guided-transition .separator-highlight{visibility:hidden}
+</style>
 </head>
 <body>
 <main class="scene" aria-label="RGIS AI town hall presentation"><svg class="filter-defs" aria-hidden="true" focusable="false"><filter id="liquid-year"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="1" seed="5" result="liquidNoise"/><feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -487,7 +490,7 @@ function renderCard(index){
 }
 function hideCard(){clearCarouselTimers();document.querySelector('.scene').classList.remove('project-card-open');if(activeCarouselVideo){activeCarouselVideo.pause();activeCarouselVideo=null;}if(lastCard!==-1){lastCard=-1;$('card-slot').classList.remove('show')}}
 let guidedTransitionTimer=null;
-function guidedSlide(target){const timeline=$('timeline-screen');clearTimeout(guidedTransitionTimer);timeline.classList.add('guided-transition');tryPosition(target);guidedTransitionTimer=setTimeout(()=>timeline.classList.remove('guided-transition'),950);}
+function guidedSlide(target){const timeline=$('timeline-screen');clearTimeout(guidedTransitionTimer);timeline.classList.add('guided-transition');tryPosition(target);guidedTransitionTimer=setTimeout(()=>{timeline.classList.remove('guided-transition');updateRibbon();},950);}
 function advanceTimeline(){if(current!=='timeline'||$('transition-overlay').open)return;armed=true;$('timeline-screen').classList.add('armed');if(transitionApproved&&position>11.5){const next=projects.filter(p=>p.year===2027).map(p=>p.month).sort((a,b)=>a-b).find(month=>month>position+.05);if(next!==undefined){guidedSlide(next);return;}hideCard();show('conclusion');return;}const previous=projects.filter(p=>p.year===2026).map(p=>p.month).sort((a,b)=>b-a).find(month=>month<position-.05);if(previous!==undefined){guidedSlide(previous);return;}guidedSlide(12);}
 function updateRibbon(){position=Math.max(0,Math.min(23,position));$('drag-surface').setAttribute('aria-valuenow',Math.round(position));$('ribbon-track').style.left=`${ribbonLeftFor(position)}px`;const yearProgress=Math.max(0,Math.min(1,(position-11.2)/1.1));const yearBlend=yearProgress*yearProgress*(3-2*yearProgress);$('year-2026').style.opacity=String(1-yearBlend);$('year-2027').style.opacity=String(yearBlend);const divider=$('year-separator').getBoundingClientRect();$('separator-highlight').style.left=`${divider.left+divider.width/2}px`;let idx=-1,nearest=.45;points.forEach((point,i)=>{const distance=Math.abs(point-position);if(distance<nearest){nearest=distance;idx=i}});if(idx>=0)renderCard(idx);else hideCard();$('boundary-trigger').classList.toggle('visible',hasVisited2026&&!transitionApproved&&Math.abs(position-11.5)<.38);}
 function beginDrag(e){if(current!=='timeline')return;dragging=true;dragStartX=e.clientX;dragStartPosition=position;$('drag-surface').setPointerCapture(e.pointerId);if(!armed){armed=true;$('timeline-screen').classList.add('armed')}e.preventDefault();}
