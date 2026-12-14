@@ -390,7 +390,7 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 @keyframes active-month-pulse{0%,100%{transform:translateX(-50%) scale(.9);box-shadow:0 0 0 5px rgba(107,208,231,.12),0 0 15px rgba(78,187,214,.4)}50%{transform:translateX(-50%) scale(1.16);box-shadow:0 0 0 9px rgba(107,208,231,.19),0 0 28px rgba(78,187,214,.7)}}
 @media(prefers-reduced-motion:reduce){.tick.project.active-month:after{animation:none}}
 </style>
-<style id="project-copy-emphasis">.project-copy strong{font-weight:750;color:#1d4153}</style>
+<style id="project-copy-emphasis">.project-copy strong.key-emphasis{font-weight:800!important;color:#1d4153!important}</style>
 </head>
 <body>
 <main class="scene" aria-label="RGIS AI town hall presentation"><svg class="filter-defs" aria-hidden="true" focusable="false"><filter id="liquid-year"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="1" seed="5" result="liquidNoise"/><feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -486,7 +486,7 @@ function renderCard(index){
   const controls=item.type==='video'?`<div class="media-controls"><button class="media-play" type="button" aria-label="Pause video">Ⅱ</button><input class="media-seek" type="range" min="0" max="100" value="0" aria-label="Seek in video"><span class="media-time">0:00 / 0:00</span><button class="media-mute" type="button" aria-label="Toggle sound">◖</button></div>`:'';
   return `<div class="carousel-slide${i===0?' active':''}${item.pan==='down'?' pan-down':''}${item.fit==='compact'?' compact-media':''}" data-duration="${item.duration|| (item.pan==='down'?7600:4800)}" aria-hidden="${i!==0}">${mediaMarkup(item,i)}${controls}</div>`;
  }).join('');
- const detailMarkup=lines.map(line=>{let formatted=line;(p.boldTerms||[]).forEach(term=>{formatted=formatted.replace(term,`<strong>${term}</strong>`)});return `<p>${formatted}</p>`}).join('');
+ const detailMarkup=lines.map(line=>{let formatted=line;(p.boldTerms||[]).slice().sort((a,b)=>b.length-a.length).forEach(term=>{formatted=formatted.replace(new RegExp(term,'gi'),match=>'<strong class="key-emphasis">'+match+'</strong>')});return '<p>'+formatted+'</p>'}).join('');
  const introMarkup=p.noCarousel&&p.copy?`<p class="project-intro">${p.copy}</p>`:'';
  const visualMarkup=p.noCarousel?'':`<div class="project-visual"><div class="carousel-stage" data-count="${media.length}">${slideMarkup}<button class="carousel-arrow prev" type="button" aria-label="Previous slide">‹</button><button class="carousel-arrow next" type="button" aria-label="Next slide">›</button><span class="carousel-count">01 / ${String(media.length).padStart(2,'0')}</span><div class="carousel-progress"><i></i></div></div></div>`;
  const cardClass=(p.noCarousel?'project-card text-only':p.verticalMedia?'project-card vertical-media':'project-card')+(p.showcase?' showcase':'')+(p.compactText?' compact-text':'');
