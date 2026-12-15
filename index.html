@@ -435,19 +435,36 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 
 <style id="text-only-scroll-fix">
 .timeline-screen .card-slot.text-only { max-height:none; }
-.timeline-screen .project-card.text-only { max-height:none; overflow:visible; }
+.timeline-screen .project-card.text-only {
+  max-height:none;
+  height:auto;
+  overflow:visible;
+}
+.project-card.text-only::before,
+.project-card.text-only::after { content:none; }
+.project-card.text-only .project-details {
+  min-width:0;
+  overflow:visible;
+}
+.project-card.text-only .card-foot { width:auto; }
 @keyframes text-only-fade-in { from { opacity:0; } to { opacity:1; } }
-.card-slot.show .project-card.text-only .project-copy { animation:text-only-fade-in .5s .34s both; }
-@media (max-height:700px), (max-width:900px) {
+.card-slot.show .project-card.text-only :is(.card-top,.project-name,.project-copy,.card-foot) {
+  animation:text-only-fade-in .5s both;
+}
+.card-slot.show .project-card.text-only .project-name { animation-delay:.23s; }
+.card-slot.show .project-card.text-only .project-copy { animation-delay:.34s; }
+.card-slot.show .project-card.text-only .card-foot { animation-delay:.44s; }
+@media (max-height:580px), (max-width:500px) {
   .timeline-screen .project-card.text-only {
     max-height:70vh;
+    overflow-x:hidden;
     overflow-y:auto;
     overscroll-behavior:contain;
     scrollbar-width:thin;
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  .card-slot.show .project-card.text-only .project-copy { animation:none; }
+  .card-slot.show .project-card.text-only :is(.card-top,.project-name,.project-copy,.card-foot) { animation:none; }
 }
 </style>
 </head>
