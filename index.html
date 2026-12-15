@@ -358,6 +358,9 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 @media(prefers-reduced-motion:reduce){.project-card.showcase:before,.project-card.showcase:after{animation:none}}
 </style>
 <style id="reggie-caption-placement">
+.project-card.showcase .carousel-slide:has(video) .media-caption{pointer-events:none}
+.project-card.showcase .carousel-slide:has(video) .media-controls{z-index:8}
+
 .project-card.showcase .media-caption{top:auto;bottom:17px;left:18px}
 @media(max-width:700px){.project-card.showcase .media-caption{bottom:10px;left:10px;top:auto}}
 </style>
@@ -393,7 +396,7 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 <style id="project-copy-emphasis">.project-copy strong.key-emphasis{font-weight:800!important;color:#1d4153!important}</style>
 <style id="readable-text-only-cards">
 /* The two text-only cards use more width to keep their contents compact. */
-.timeline-screen .card-slot.text-only { width:min(880px,calc(100vw - 56px)); }
+.timeline-screen .card-slot.text-only { width:min(820px,calc(100vw - 56px)); }
 .project-card.text-only {
   grid-template-columns:minmax(0,1fr);
   grid-template-rows:auto minmax(0,1fr) auto;
@@ -420,7 +423,7 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 .project-card.text-only .project-copy p:last-child { margin-bottom:0; }
 .project-card.text-only .card-foot { margin-top:8px; }
 @media (max-width:700px) {
-  .timeline-screen .card-slot.text-only { width:min(calc(100vw - 24px),680px); }
+  .timeline-screen .card-slot.text-only { width:min(calc(100vw - 24px),620px); }
   .project-card.text-only { row-gap:8px; }
   .project-card.text-only .project-copy {
     font-size:clamp(12px,calc(.5vw + 10px),13.5px);
