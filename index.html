@@ -391,6 +391,45 @@ dialog.transition-overlay{position:fixed;inset:0;width:100vw;height:100vh;max-wi
 @media(prefers-reduced-motion:reduce){.tick.project.active-month:after{animation:none}}
 </style>
 <style id="project-copy-emphasis">.project-copy strong.key-emphasis{font-weight:800!important;color:#1d4153!important}</style>
+<style id="readable-text-only-cards">
+/* The two text-only cards use more width to keep their contents compact. */
+.timeline-screen .card-slot.text-only { width:min(880px,calc(100vw - 56px)); }
+.project-card.text-only {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"head" "details" "foot";
+  align-items:stretch;
+  min-height:0;
+  row-gap:10px;
+}
+.project-card.text-only .project-details {
+  grid-area:details;
+  width:100%;
+  max-width:820px;
+  min-height:0;
+  margin:0 auto;
+  text-align:left;
+  overflow-y:auto;
+  scrollbar-width:thin;
+}
+.project-card.text-only .project-copy {
+  font-size:clamp(12px,calc(1.83vw - 2.12px),15px);
+  line-height:1.4;
+}
+.project-card.text-only .project-copy p { margin:0 0 7px; }
+.project-card.text-only .project-copy p:last-child { margin-bottom:0; }
+.project-card.text-only .card-foot { margin-top:8px; }
+@media (max-width:700px) {
+  .timeline-screen .card-slot.text-only { width:min(calc(100vw - 24px),680px); }
+  .project-card.text-only { row-gap:8px; }
+  .project-card.text-only .project-copy {
+    font-size:clamp(12px,calc(1vw + 8.5px),15px);
+    line-height:1.35;
+  }
+  .project-card.text-only .project-copy p { margin-bottom:5px; }
+  .project-card.text-only .project-copy p:last-child { margin-bottom:0; }
+}
+</style>
 </head>
 <body>
 <main class="scene" aria-label="RGIS AI town hall presentation"><svg class="filter-defs" aria-hidden="true" focusable="false"><filter id="liquid-year"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="1" seed="5" result="liquidNoise"/><feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
